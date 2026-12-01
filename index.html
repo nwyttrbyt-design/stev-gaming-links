@@ -63,42 +63,56 @@
     </nav>
     <footer>تابعني على حساباتي • شكراً لزيارتك</footer>
   </main>
-  <script>
-    const video = document.getElementById('bgVideo');
-    const ambient = document.querySelector('.ambient');
-    const soundButton = document.getElementById('soundButton');
-    const soundWaves = document.getElementById('soundWaves');
-    let soundOn = true;
-    function syncSound(){
-      video.muted = !soundOn;
-      ambient.muted = true;
-      soundButton.classList.toggle('muted', !soundOn);
-      soundButton.setAttribute('aria-pressed', String(!soundOn));
-      soundButton.setAttribute('aria-label', soundOn ? 'كتم الصوت' : 'تشغيل الصوت');
-      soundButton.title = soundOn ? 'كتم الصوت' : 'تشغيل الصوت';
-      soundWaves.style.display = soundOn ? '' : 'none';
-    }
-    // نحاول تشغيل الفيديو بالصوت تلقائيًا؛ بعض المتصفحات تمنع الصوت التلقائي حتى أول تفاعل.
+<script>
+  const video = document.getElementById('bgVideo');
+  const ambient = document.querySelector('.ambient');
+  const soundButton = document.getElementById('soundButton');
+  const soundWaves = document.getElementById('soundWaves');
+
+  let soundOn = false;
+
+  function syncSound() {
+    video.muted = !soundOn;
+    ambient.muted = true;
+
+    soundButton.classList.toggle('muted', !soundOn);
+    soundButton.setAttribute('aria-pressed', String(soundOn));
+    soundButton.setAttribute('aria-label', soundOn ? 'كتم الصوت' : 'تشغيل الصوت');
+    soundButton.title = soundOn ? 'كتم الصوت' : 'تشغيل الصوت';
+
+    soundWaves.style.display = soundOn ? '' : 'none';
+  }
+
+  // تشغيل الفيديو مكتومًا في البداية
+  syncSound();
+  video.play().catch(() => {});
+
+  // زر تشغيل وكتم الصوت دون إعادة تشغيل الفيديو
+  soundButton.addEventListener('click', () => {
+    soundOn = !soundOn;
     syncSound();
-    video.play().catch(async () => {
-      soundOn = false;
-      syncSound();
-      try { await video.play(); } catch(e) {}
-    });
-    ambient.play().catch(()=>{});
-    soundButton.addEventListener('click', async () => {
-      soundOn = !soundOn;
-      syncSound();
-      try { await video.play(); } catch(e) {}
-    });
-    document.getElementById('pubgIdButton').addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText('52132431770'); } catch(e) {
-        const temp = document.createElement('textarea'); temp.value = '52132431770'; document.body.appendChild(temp); temp.select(); document.execCommand('copy'); temp.remove();
-      }
-      const label = document.querySelector('#pubgIdButton .label');
-      const old = label.textContent; label.textContent = 'تم نسخ الـ ID!';
-      setTimeout(() => label.textContent = old, 1400);
-    });
-  </script>
+  });
+
+  ambient.play().catch(() => {});
+
+  // نسخ PUBG ID
+  document.getElementById('pubgIdButton').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText('52132431770');
+    } catch(e) {
+      const temp = document.createElement('textarea');
+      temp.value = '52132431770';
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      temp.remove();
+    }
+
+    const label = document.querySelector('#pubgIdButton .label');
+    const old = label.textContent;
+    label.textContent = 'تم نسخ الـ ID!';
+    setTimeout(() => label.textContent = old, 1400);
+  });
+</script>
 </body>
 </html>
