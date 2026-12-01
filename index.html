@@ -73,29 +73,34 @@
 
   function syncSound() {
     video.muted = !soundOn;
+    video.volume = 1;
     ambient.muted = true;
 
     soundButton.classList.toggle('muted', !soundOn);
     soundButton.setAttribute('aria-pressed', String(soundOn));
     soundButton.setAttribute('aria-label', soundOn ? 'كتم الصوت' : 'تشغيل الصوت');
     soundButton.title = soundOn ? 'كتم الصوت' : 'تشغيل الصوت';
-
     soundWaves.style.display = soundOn ? '' : 'none';
   }
 
-  // تشغيل الفيديو مكتومًا في البداية
   syncSound();
+
   video.play().catch(() => {});
-
-  // زر تشغيل وكتم الصوت دون إعادة تشغيل الفيديو
-  soundButton.addEventListener('click', () => {
-    soundOn = !soundOn;
-    syncSound();
-  });
-
   ambient.play().catch(() => {});
 
-  // نسخ PUBG ID
+  soundButton.addEventListener('click', async () => {
+    soundOn = !soundOn;
+    syncSound();
+
+    if (soundOn) {
+      try {
+        await video.play();
+      } catch (error) {
+        console.error('Video audio error:', error);
+      }
+    }
+  });
+
   document.getElementById('pubgIdButton').addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText('52132431770');
