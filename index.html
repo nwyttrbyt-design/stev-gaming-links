@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080611">
+  <title>STEV GAMING | Links</title>
+  <style>
+    *{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:#fff}
+    body{background:#080611;overflow-x:hidden;min-height:100vh}
+    .background{position:fixed;inset:0;z-index:0;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#271052 0%,#10091e 42%,#03040a 100%)}
+    .ambient{position:absolute;inset:-5%;width:110%;height:110%;object-fit:cover;filter:blur(22px) brightness(.22) saturate(1.35);opacity:.65;transform:scale(1.08)}
+    .shade{position:absolute;inset:0;background:linear-gradient(135deg,rgba(5,3,14,.55),rgba(9,3,25,.48),rgba(2,5,18,.72))}
+    .sound{position:fixed;top:16px;left:16px;z-index:5;width:48px;height:48px;display:grid;place-items:center;border:1px solid #c084fc99;border-radius:50%;background:rgba(12,10,25,.86);color:#fff;cursor:pointer;backdrop-filter:blur(10px);box-shadow:0 0 18px #9333ea55;transition:.2s}
+    .sound:hover{transform:scale(1.06);border-color:#d8b4fe;box-shadow:0 0 25px #9333ea99}
+    .sound svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .sound .slash{display:none;stroke:#ff3434;stroke-width:3.4}
+    .sound.muted .slash{display:block}
+    main{position:relative;z-index:2;width:min(960px,92%);margin:0 auto;padding:42px 0 30px;text-align:center}
+    .profile{position:relative;z-index:2;margin:0 auto 18px}
+    .avatar{width:100px;height:100px;border-radius:50%;margin:0 auto 12px;border:2px solid #a855f7;box-shadow:0 0 28px #8b5cf6aa;display:block;object-fit:cover;background:#120b24}
+    h1{font-size:clamp(30px,5.4vw,52px);margin:0;letter-spacing:1px;text-shadow:0 0 24px #a855f766}
+    .sub{color:#d9c9ff;margin:8px 0 20px;font-size:15px}
+    .video-frame{position:fixed;inset:0;z-index:0;width:100vw;height:100vh;height:100dvh;margin:0;padding:0;border:0;border-radius:0;background:#05040a;box-shadow:none;overflow:hidden}
+    .hero-video{width:100%;height:100%;display:block;object-fit:cover;object-position:center;background:#05040a;border-radius:0}
+    .links{position:relative;z-index:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:760px;margin:0 auto}
+    a.link,button.link{font:inherit;cursor:pointer;--glow:#a855f7;display:flex;align-items:center;gap:14px;text-decoration:none;color:#fff;text-align:right;padding:15px 18px;border:1.5px solid color-mix(in srgb,var(--glow),transparent 20%);border-radius:15px;background:linear-gradient(110deg,color-mix(in srgb,var(--glow),transparent 88%),rgba(12,10,25,.84) 48%);backdrop-filter:blur(10px);transition:transform .18s,border-color .18s,box-shadow .18s;box-shadow:0 0 12px color-mix(in srgb,var(--glow),transparent 72%),inset 0 0 12px color-mix(in srgb,var(--glow),transparent 92%)}
+    a.link:hover{transform:translateY(-3px) scale(1.012);border-color:var(--glow);box-shadow:0 0 18px color-mix(in srgb,var(--glow),transparent 32%),0 0 34px color-mix(in srgb,var(--glow),transparent 65%),inset 0 0 16px color-mix(in srgb,var(--glow),transparent 85%)}
+    .youtube{--glow:#ff3030!important}.kick{--glow:#53fc18!important}.whatsapp{--glow:#25d366!important}.pubg{--glow:#ffb000!important;border-style:dashed!important}.discord{--glow:#7289ff!important}.tiktok{--glow:#00e5ff!important}.instagram{--glow:#ff4da6!important}.facebook{--glow:#168bff!important}.telegram{--glow:#21b9ff!important}
+    .emoji{font-size:25px;width:36px;text-align:center;filter:drop-shadow(0 0 7px var(--glow))}.label{font-weight:700;font-size:17px;text-shadow:0 0 10px color-mix(in srgb,var(--glow),transparent 45%)}.arrow{margin-right:auto;color:var(--glow);font-size:23px;text-shadow:0 0 12px var(--glow)}
+    footer{position:relative;z-index:2;margin-top:28px;color:#b9b1cc;font-size:13px}
+    @media(max-width:560px){main{padding-top:32px}.links{grid-template-columns:1fr;gap:11px}a.link{padding:14px 16px}.sub{margin-bottom:16px}.avatar{width:86px;height:86px}}
+  </style>
+</head>
+<body>
+  <div class="background">
+    <!-- نسخة ضبابية من الفيديو كخلفية -->
+    <video class="ambient" autoplay muted loop playsinline aria-hidden="true"><source src="background.mp4" type="video/mp4"></video>
+    <div class="shade"></div>
+  </div>
+  <button id="soundButton" class="sound" type="button" aria-label="كتم الصوت" aria-pressed="false" title="كتم الصوت">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path id="soundWaves" d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/><path class="slash" d="M4 4 20 20"/></svg>
+  </button>
+  <main>
+    <section class="profile">
+      <!-- استبدل profile.jpg بصورتك، وغيّر الاسم الموجود في h1 -->
+      <img class="avatar" src="profile.jpg" alt="الصورة الشخصية" onerror="this.style.display='none'">
+      <h1>STEV GAMING</h1>
+      <p class="sub">كل حساباتي وروابطي في مكان واحد</p>
+    </section>
+  <div class="video-frame" aria-hidden="true">
+      <video id="bgVideo" class="hero-video" autoplay loop playsinline preload="auto">
+        <source src="background.mp4" type="video/mp4">
+      </video>
+  </div>
+    <nav class="links" aria-label="روابطي">
+      <a class="link youtube" href="https://www.youtube.com/@STEVgams" target="_blank" rel="noopener"><span class="emoji">▶</span><span class="label">YouTube</span><span class="arrow">‹</span></a>
+      <a class="link tiktok" href="https://www.tiktok.com/@stevgamingn1?is_from_webapp=1&amp;sender_device=pc" target="_blank" rel="noopener"><span class="emoji">♪</span><span class="label">TikTok</span><span class="arrow">‹</span></a>
+      <a class="link discord" href="https://discord.com/users/1415802083944300665" target="_blank" rel="noopener"><span class="emoji">🎮</span><span class="label">Discord</span><span class="arrow">‹</span></a>
+      <a class="link kick" href="https://kick.com/stev-gaming" target="_blank" rel="noopener"><span class="emoji">K</span><span class="label">Kick</span><span class="arrow">‹</span></a>
+      <a class="link whatsapp" href="https://wa.me/201023537541" target="_blank" rel="noopener"><span class="emoji">☏</span><span class="label">WhatsApp</span><span class="arrow">‹</span></a>
+      <button class="link pubg" id="pubgIdButton" type="button" title="اضغط لنسخ PUBG Mobile ID"><span class="emoji">🎯</span><span class="label">PUBG Mobile ID: 52132431770</span><span class="arrow">⧉</span></button>
+    </nav>
+    <footer>تابعني على حساباتي • شكراً لزيارتك</footer>
+  </main>
+  <script>
+    const video = document.getElementById('bgVideo');
+    const ambient = document.querySelector('.ambient');
+    const soundButton = document.getElementById('soundButton');
+    const soundWaves = document.getElementById('soundWaves');
+    let soundOn = true;
+    function syncSound(){
+      video.muted = !soundOn;
+      ambient.muted = true;
+      soundButton.classList.toggle('muted', !soundOn);
+      soundButton.setAttribute('aria-pressed', String(!soundOn));
+      soundButton.setAttribute('aria-label', soundOn ? 'كتم الصوت' : 'تشغيل الصوت');
+      soundButton.title = soundOn ? 'كتم الصوت' : 'تشغيل الصوت';
+      soundWaves.style.display = soundOn ? '' : 'none';
+    }
+    // نحاول تشغيل الفيديو بالصوت تلقائيًا؛ بعض المتصفحات تمنع الصوت التلقائي حتى أول تفاعل.
+    syncSound();
+    video.play().catch(async () => {
+      soundOn = false;
+      syncSound();
+      try { await video.play(); } catch(e) {}
+    });
+    ambient.play().catch(()=>{});
+    soundButton.addEventListener('click', async () => {
+      soundOn = !soundOn;
+      syncSound();
+      try { await video.play(); } catch(e) {}
+    });
+    document.getElementById('pubgIdButton').addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText('52132431770'); } catch(e) {
+        const temp = document.createElement('textarea'); temp.value = '52132431770'; document.body.appendChild(temp); temp.select(); document.execCommand('copy'); temp.remove();
+      }
+      const label = document.querySelector('#pubgIdButton .label');
+      const old = label.textContent; label.textContent = 'تم نسخ الـ ID!';
+      setTimeout(() => label.textContent = old, 1400);
+    });
+  </script>
+</body>
+</html>
